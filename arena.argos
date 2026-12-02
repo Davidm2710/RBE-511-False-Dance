@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<argos-configuration>
+  <framework>
+    <system threads="0" />
+    <experiment length="370" ticks_per_second="10" random_seed="17" />
+  </framework>
+  <controllers>
+    <buzz_controller_spiri id="bee">
+      <actuators>
+        <quadrotor_position implementation="default" />
+        <range_and_bearing implementation="default" />
+      </actuators>
+      <sensors>
+        <positioning implementation="default" />
+        <range_and_bearing implementation="medium" medium="rab" />
+      </sensors>
+      <params bytecode_file="bee.bo" debug_file="bee.bdb" />
+    </buzz_controller_spiri>
+  </controllers>
+  <arena size="14,14,3" center="0,0,1.5">
+    <light id="hive" position="0.000000,0.000000,0.04" color="yellow" intensity="1" medium="leds" />
+    <light id="nest1_0" position="3.950000,0.000000,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_1" position="3.818198,0.318198,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_2" position="3.500000,0.450000,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_3" position="3.181802,0.318198,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_4" position="3.050000,0.000000,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_5" position="3.181802,-0.318198,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_6" position="3.500000,-0.450000,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_7" position="3.818198,-0.318198,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest2_0" position="-3.050000,0.000000,0.04" color="blue" intensity="1" medium="leds" />
+    <light id="nest2_1" position="-3.181802,0.318198,0.04" color="blue" intensity="1" medium="leds" />
+    <light id="nest2_2" position="-3.500000,0.450000,0.04" color="blue" intensity="1" medium="leds" />
+    <light id="nest2_3" position="-3.818198,0.318198,0.04" color="blue" intensity="1" medium="leds" />
+    <light id="nest2_4" position="-3.950000,0.000000,0.04" color="blue" intensity="1" medium="leds" />
+    <light id="nest2_5" position="-3.818198,-0.318198,0.04" color="blue" intensity="1" medium="leds" />
+    <light id="nest2_6" position="-3.500000,-0.450000,0.04" color="blue" intensity="1" medium="leds" />
+    <light id="nest2_7" position="-3.181802,-0.318198,0.04" color="blue" intensity="1" medium="leds" />
+    <spiri id="bee0" rab_range="4.0" rab_data_size="192">
+      <body position="3.500000,0.000000,0.8" orientation="0,0,0" />
+      <controller config="bee" />
+    </spiri>
+    <spiri id="bee1" rab_range="4.0" rab_data_size="192">
+      <body position="-3.500000,0.000000,0.8" orientation="0,0,0" />
+      <controller config="bee" />
+    </spiri>
+    <spiri id="bee2" rab_range="4.0" rab_data_size="192">
+      <body position="1.067922,0.426665,0.8" orientation="0,0,0" />
+      <controller config="bee" />
+    </spiri>
+    <spiri id="bee3" rab_range="4.0" rab_data_size="192">
+      <body position="-0.613179,-0.972888,0.8" orientation="0,0,0" />
+      <controller config="bee" />
+    </spiri>
+    <spiri id="bee4" rab_range="4.0" rab_data_size="192">
+      <body position="1.114754,-0.282529,0.8" orientation="0,0,0" />
+      <controller config="bee" />
+    </spiri>
+    <spiri id="bee5" rab_range="4.0" rab_data_size="192">
+      <body position="-0.735789,0.883807,0.8" orientation="0,0,0" />
+      <controller config="bee" />
+    </spiri>
+    <spiri id="bee6" rab_range="4.0" rab_data_size="192">
+      <body position="0.075777,-1.147501,0.8" orientation="0,0,0" />
+      <controller config="bee" />
+    </spiri>
+    <spiri id="bee7" rab_range="4.0" rab_data_size="192">
+      <body position="0.613179,0.972888,0.8" orientation="0,0,0" />
+      <controller config="bee" />
+    </spiri>
+    <spiri id="bee8" rab_range="4.0" rab_data_size="192">
+      <body position="-1.114754,0.282529,0.8" orientation="0,0,0" />
+      <controller config="bee" />
+    </spiri>
+    <spiri id="bee9" rab_range="4.0" rab_data_size="192">
+      <body position="-1.067922,-0.426665,0.8" orientation="0,0,0" />
+      <controller config="bee" />
+    </spiri>
+    <spiri id="bee10" rab_range="4.0" rab_data_size="192">
+      <body position="0.735789,-0.883807,0.8" orientation="0,0,0" />
+      <controller config="bee" />
+    </spiri>
+    <spiri id="bee11" rab_range="4.0" rab_data_size="192">
+      <body position="-0.075777,1.147501,0.8" orientation="0,0,0" />
+      <controller config="bee" />
+    </spiri>
+  </arena>
+  <physics_engines>
+    <pointmass3d id="flight" iterations="10" />
+  </physics_engines>
+  <media>
+    <range_and_bearing id="rab" check_occlusions="false" />
+    <led id="leds" />
+  </media>
+  <visualization>
+    <qt-opengl autoplay="true" title="A False Dance (RBE 511)">
+      <camera>
+        <placements>
+          <placement index="0" position="0,-5.8,12" look_at="0,0,0" up="0,1,0.483333" lens_focal_length="22" />
+        </placements>
+      </camera>
+    </qt-opengl>
+  </visualization>
+</argos-configuration>
