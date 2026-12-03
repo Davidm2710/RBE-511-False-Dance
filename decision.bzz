@@ -1,107 +1,11 @@
-function cluster_nest_sites(sites, tolerance) {
-
-    var clusters = {}
-    var i = 0
-
-    while(i < size(sites)) {
-
-        var site = sites[i]
-
-        # Convert polar coordinates to Cartesian
-        var x = site.radius * math.cos(site.angle)
-        var y = site.radius * math.sin(site.angle)
-
-        var best_index = -1
-        var best_distance = tolerance * tolerance
-        var j = 0
-
-        # Find the nearest existing cluster
-        while(j < size(clusters)) {
-
-            var cluster = clusters[j]
-
-            var cx = cluster.sum_x / cluster.count
-            var cy = cluster.sum_y / cluster.count
-
-            var dx = x - cx
-            var dy = y - cy
-
-            var distance = dx*dx + dy*dy
-
-            if(distance < best_distance) {
-                best_distance = distance
-                best_index = j
-            }
-
-            j = j + 1
-        }
-
-        if(best_index == -1) {
-
-            # Create a new cluster
-            var new_cluster = {
-                .sum_x = x,
-                .sum_y = y,
-                .sum_strength = site.strength,
-                .count = 1
-            }
-
-            clusters[size(clusters)] = new_cluster
-
-        }
-        else {
-
-            # Add advertisement to existing cluster
-            var cluster = clusters[best_index]
-
-            cluster.sum_x = cluster.sum_x + x
-            cluster.sum_y = cluster.sum_y + y
-
-            cluster.sum_strength =
-                cluster.sum_strength + site.strength
-
-            cluster.count = cluster.count + 1
-        }
-
-        i = i + 1
-    }
-
-    # Calculate cluster centroid
-    i = 0
-
-    while(i < size(clusters)) {
-
-        var cluster = clusters[i]
-
-        # Calculate Cartesian centroid
-        var avg_x = cluster.sum_x / cluster.count
-        var avg_y = cluster.sum_y / cluster.count
-
-        # Convert centroid back to polar coordinates
-        cluster.radius = math.sqrt(
-            avg_x*avg_x + avg_y*avg_y
-        )
-
-        cluster.angle = math.atan(avg_y, avg_x)
-
-        # Use total dance strength
-        cluster.strength = cluster.sum_strength
-
-        i = i + 1
-    }
-
-    return clusters
-}
-
-
-function select_nest_site_cluster(clusters) {
+function select_nest_site(dances) {
 
     var total_strength = 0
     var i = 0
 
-    while(i < size(clusters)) {
+    while(i < size(dances)) {
         total_strength =
-            total_strength + clusters[i].strength
+            total_strength + dances[i].strength
 
         i = i + 1
     }
@@ -116,17 +20,17 @@ function select_nest_site_cluster(clusters) {
     var cumulative_strength = 0
     i = 0
 
-    while(i < size(clusters)) {
+    while(i < size(dances)) {
 
         cumulative_strength =
-            cumulative_strength + clusters[i].strength
+            cumulative_strength + dances[i].strength
 
         if(choice < cumulative_strength) {
-            return clusters[i]
+            return dances[i]
         }
 
         i = i + 1
     }
 
-    return clusters[size(clusters)-1]
+    return dances[size(dances)-1]
 }
