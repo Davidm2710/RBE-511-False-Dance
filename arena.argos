@@ -98,6 +98,7 @@
           <placement index="0" position="0,-5.8,12" look_at="0,0,0" up="0,1,0.483333" lens_focal_length="22" />
         </placements>
       </camera>
+      <user_functions label="buzz_qt" />
     </qt-opengl>
   </visualization>
 </argos-configuration>
