@@ -1,4 +1,6 @@
 include "vec2.bzz"
+include "dance_communication.bzz"
+include "decision.bzz"
 
 # Some global variables
 
@@ -7,61 +9,89 @@ LEAVING = 1
 RETURNING = 3
 AT_SITE = 2
 NEST = math.vec2.new(0.0, 0.0)
-LISTENING_LIMIT = 100
 TOLERANCE = 10
+LISTENING_LIMIT = 100    # 10 seconds
+DANCE_INTERVAL = 10      # dance once per second
+ARRIVAL_RADIUS = 0.15
+
 
 function init() {
 	
 	# state = check_surrounding
-    at_home = 0
     listening_timer = 0
     comm_start(0, 0.0, 1.0)
     decision = {}
+    home_x = pose.position.x
+    home_y = pose.position.y
+    site = comm_read_nest()
+    # Robots starting at a nest become scouts
+    if(site != nil) {
 
+        home_x = COMM_HIVE.x + 0.1 * site.x
+        home_y = COMM_HIVE.y + 0.1 * site.y
 
+        state = RETURNING
+    }
+    else {
+    begin_listening()
+    }
 
+}
+
+function begin_listening() {
+    # Discard messages picked up on the road.
+    comm_take_dances()
+    listening_timer = 0
+    dance_timer = 0
+    state = HOME
+}
+
+function listen_at_home() {
+    if(site != nil and dance_timer == 0) {
+        comm_send_dance(site)
+        log("send,", id, ",", site.label)
+    }
+
+    dance_timer = (dance_timer + 1) % DANCE_INTERVAL
+
+    if(size(comm_inbox) == 0) {
+        return
+    }
+
+    listening_timer = listening_timer + 1
+
+    if(listening_timer < LISTENING_LIMIT) {
+        return
+    }
+
+    var dances = comm_take_dances()
+    var choice = select_nest_site(dances)
+    listening_timer = 0
+    if(choice == nil) { return }
+
+    log("choose,", id, ",", choice.sender_id, ",", choice.label, ",", size(dances))
+    # The advertised bearing and range are relative to the hive center.
+    target_x = COMM_HIVE.x + choice.range * math.cos(choice.bearing)
+    target_y = COMM_HIVE.y + choice.range * math.sin(choice.bearing)
+    site = nil
+    state = LEAVING
 }
 
 function euclidean_distance(cur_vector, tar_vector) {
     math.sqrt(math.pow((tar_vector[1] - cur_vector[1]), 2) + math.pow((tar_vector[0] - cur_vector[0]), 2))
 }
 
-function select_nest_site(dances) {
+function has_arrived(x, y) {
 
-    var total_strength = 0
-    var i = 0
+    var dx = x - pose.position.x
+    var dy = y - pose.position.y
 
-    while(i < size(dances)) {
-        total_strength =
-            total_strength + dances[i].strength
+    var distance = math.sqrt(dx * dx + dy * dy)
 
-        i = i + 1
-    }
-
-    if(total_strength <= 0) {
-        return nil
-    }
-
-    var choice =
-        math.rng.uniform(0.0, total_strength)
-
-    var cumulative_strength = 0
-    i = 0
-
-    while(i < size(dances)) {
-
-        cumulative_strength =
-            cumulative_strength + dances[i].strength
-
-        if(choice < cumulative_strength) {
-            return dances[i]
-        }
-
-        i = i + 1
-    }
-
-    return dances[size(dances)-1]
+    return distance <= ARRIVAL_RADIUS
 }
+
+
 
 function run_experiment(){
 
@@ -127,3 +157,40 @@ function run_experiment(){
 
 
 }
+function step() {
+    if(state == HOME) {
+        listen_at_home()
+    } else if(state == LEAVING) {
+        site = comm_read_nest()
+        if(site != nil) {
+            set_wheels(0.0, 0.0)
+            state = AT_SITE
+        } else if(has_arrived(target_x, target_y)) {
+            set_wheels(0.0, 0.0)
+            #missed target
+            log("miss,", id)
+            state = RETURNING
+        }
+        else {
+            drive_to(target_x, target_y)
+        }
+        
+    } 
+    else if(state == AT_SITE) {
+        log("found,", id, ",", site.label) 
+        state = RETURNING
+    } 
+    else if(state == RETURNING) {
+        if(has_arrived(home_x, home_y)) {
+            set_wheels(0.0, 0.0)
+            log("home,", id) 
+            begin_listening()
+        }
+        else {
+        drive_to(home_x, home_y)
+        }
+    }
+}
+
+function reset() { init() }
+function destroy() {}
