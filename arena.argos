@@ -2,7 +2,7 @@
 <argos-configuration>
   <framework>
     <system threads="0" />
-    <experiment length="370" ticks_per_second="10" random_seed="17" />
+    <experiment length="490" ticks_per_second="10" random_seed="17" />
   </framework>
   <controllers>
     <buzz_controller_footbot id="bee">

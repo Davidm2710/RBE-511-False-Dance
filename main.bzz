@@ -234,14 +234,23 @@ function step() {
 function turn_to(tar_angle){
     
     
-    while (pose.orientation.yaw != tar_angle){
-        set_wheels(-5.0, 5.0)
+    var error = tar_angle - pose.orientation.yaw
 
+    # Wrap error between -pi and pi
+    error = math.atan(math.sin(error), math.cos(error))
+
+    # Within approximately 5 degrees
+    if(math.abs(error) < 0.08) {
+        return 1
     }
-    set_wheels(0.0, 0.0)
 
+    # Proportional turning with a maximum wheel speed
+    var turn = math.max(-5.0, math.min(5.0, 15.0 * error))
+
+    set_wheels(-turn, turn)
+
+    return 0
 }
-
 
 
 function drive_to(x, y){
@@ -265,41 +274,53 @@ function drive_to(x, y){
 	accumulator = math.vec2.scale(accumulator, 1.0 / size(proximity))
 	length = math.vec2.length(accumulator)
 	angle = math.vec2.angle(accumulator)
+    var dx = x - pose.position.x
+    var dy = y - pose.position.y
 
-	# Some debugging information
-    debug.print("<", math.abs(angle), ",", length, ">")
-	# If the angle of the accumulator is within a certain threshold and its length
-	# is beyond another, we need to avoid  the obstacles.
-	# Otherwise, it's safe to go straight.
+    var error = math.atan(dy, dx) - pose.orientation.yaw
 
-	if((math.abs(angle) < ANGLE_THRESHOLD)
-		 and
-		 (length > LENGTH_THRESHOLD)) {
-		if(angle > 0)
-			# The obstacles are on the left, move right
-			set_wheels(10., 0.)
-		else
-			# The obstacles are on the right, move left
-			set_wheels(0., 10.)
-	}
-	else
-    # Go straight
-	
+    # Wrap heading error
+    error = math.atan(math.sin(error), math.cos(error))
 
-    cur_x = pose.position.x 
-    cur_y = pose.position.y 
-    turn_to(math.atan2((y - cur_y), (x - cur_x)))
-        set_wheels(10.0, 10.0)
+    # Adjust heading to avoid obstacles
+    if(math.abs(angle) < ANGLE_THRESHOLD and
+       length > LENGTH_THRESHOLD and
+       math.abs(error) < 1.57) {
+
+        if(angle >= -0.3) {
+            error = math.min(error, angle - 1.45)
+        }
+        else {
+            error = math.max(error, angle + 1.45)
+        }
     }
+
+    # Proportional steering
+    var turn = math.max(-12.0, math.min(12.0, 22.0 * error))
+
+    # Slow down when making large turns
+    var speed = math.max(0.0, 10.0 * (1.0 - math.abs(error)))
+
+    set_wheels(speed - turn, speed + turn)
+}
 function finish_trip() {
 
     if(final_site == nil) {
         set_wheels(0.0, 0.0)
         return
     }
-    else{
-        drive_to(final_site)
+
+    var here = comm_read_nest()
+
+    if(here != nil) {
+        if(here.label == final_site.label) {
+            set_wheels(0.0, 0.0)
+            return
+        }
     }
+
+    drive_to(COMM_HIVE.x + final_site.x,
+             COMM_HIVE.y + final_site.y)
 }
 function reset() { init() }
 function destroy() {}
