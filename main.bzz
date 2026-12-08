@@ -19,13 +19,26 @@ EXPLORE_TICKS = 3700
 END_TICKS = 4900
 ANGLE_THRESHOLD = math.pi/2
 LENGTH_THRESHOLD = 0
+ENABLE_FAULTS = 0
+FAULT_ID_A = 2
+FAULT_ID_B = 5
+FAULT_NOISE_RAD = 0.30
+FAULT_RED_GAIN = 1.0
 
 
 function init() {
-	
+	ticks = 0
+    final_site = nil
 	# state = check_surrounding
     listening_timer = 0
-    comm_start(1, 0.0, 1.0)
+    var faulty = 0
+
+    if(ENABLE_FAULTS == 1 and
+    (id == FAULT_ID_A or id == FAULT_ID_B)) {
+        faulty = 1
+    }
+
+    comm_start(faulty, FAULT_NOISE_RAD, FAULT_RED_GAIN)
     decision = {}
     home_x = pose.position.x
     home_y = pose.position.y

@@ -47,43 +47,76 @@
       <controller config="bee" />
     </foot-bot>
     <foot-bot id="bee2" rab_range="4.0" rab_data_size="192">
-      <body position="1.067922,0.426665,0" orientation="0,0,0" />
+      <body position="-0.280000,0.300000,0" orientation="0,0,0" />
       <controller config="bee" />
     </foot-bot>
     <foot-bot id="bee3" rab_range="4.0" rab_data_size="192">
-      <body position="-0.613179,-0.972888,0" orientation="0,0,0" />
+      <body position="0.280000,0.300000,0" orientation="0,0,0" />
       <controller config="bee" />
     </foot-bot>
     <foot-bot id="bee4" rab_range="4.0" rab_data_size="192">
-      <body position="1.114754,-0.282529,0" orientation="0,0,0" />
+      <body position="-0.280000,-0.300000,0" orientation="0,0,0" />
       <controller config="bee" />
     </foot-bot>
     <foot-bot id="bee5" rab_range="4.0" rab_data_size="192">
-      <body position="-0.735789,0.883807,0" orientation="0,0,0" />
+      <body position="0.280000,-0.300000,0" orientation="0,0,0" />
       <controller config="bee" />
     </foot-bot>
     <foot-bot id="bee6" rab_range="4.0" rab_data_size="192">
-      <body position="0.075777,-1.147501,0" orientation="0,0,0" />
+      <body position="-0.560000,0.300000,0" orientation="0,0,0" />
       <controller config="bee" />
     </foot-bot>
     <foot-bot id="bee7" rab_range="4.0" rab_data_size="192">
-      <body position="0.613179,0.972888,0" orientation="0,0,0" />
+      <body position="0.000000,0.300000,0" orientation="0,0,0" />
       <controller config="bee" />
     </foot-bot>
     <foot-bot id="bee8" rab_range="4.0" rab_data_size="192">
-      <body position="-1.114754,0.282529,0" orientation="0,0,0" />
+      <body position="0.560000,0.300000,0" orientation="0,0,0" />
       <controller config="bee" />
     </foot-bot>
     <foot-bot id="bee9" rab_range="4.0" rab_data_size="192">
-      <body position="-1.067922,-0.426665,0" orientation="0,0,0" />
+      <body position="-0.560000,-0.300000,0" orientation="0,0,0" />
       <controller config="bee" />
     </foot-bot>
     <foot-bot id="bee10" rab_range="4.0" rab_data_size="192">
-      <body position="0.735789,-0.883807,0" orientation="0,0,0" />
+      <body position="0.000000,-0.300000,0" orientation="0,0,0" />
       <controller config="bee" />
     </foot-bot>
     <foot-bot id="bee11" rab_range="4.0" rab_data_size="192">
-      <body position="-0.075777,1.147501,0" orientation="0,0,0" />
+      <body position="0.560000,-0.300000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <!-- Two outer rows of four. -->
+    <foot-bot id="bee12" rab_range="4.0" rab_data_size="192">
+      <body position="-0.420000,0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee13" rab_range="4.0" rab_data_size="192">
+      <body position="-0.140000,0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee14" rab_range="4.0" rab_data_size="192">
+      <body position="0.140000,0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee15" rab_range="4.0" rab_data_size="192">
+      <body position="0.420000,0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee16" rab_range="4.0" rab_data_size="192">
+      <body position="-0.420000,-0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee17" rab_range="4.0" rab_data_size="192">
+      <body position="-0.140000,-0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee18" rab_range="4.0" rab_data_size="192">
+      <body position="0.140000,-0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee19" rab_range="4.0" rab_data_size="192">
+      <body position="0.420000,-0.600000,0" orientation="0,0,0" />
       <controller config="bee" />
     </foot-bot>
   </arena>
