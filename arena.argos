@@ -30,14 +30,14 @@
     <light id="nest1_5" position="3.181802,-0.318198,0.04" color="green" intensity="1" medium="leds" />
     <light id="nest1_6" position="3.500000,-0.450000,0.04" color="green" intensity="1" medium="leds" />
     <light id="nest1_7" position="3.818198,-0.318198,0.04" color="green" intensity="1" medium="leds" />
-    <light id="nest2_0" position="-3.050000,0.000000,0.04" color="blue" intensity="1" medium="leds" />
-    <light id="nest2_1" position="-3.181802,0.318198,0.04" color="blue" intensity="1" medium="leds" />
-    <light id="nest2_2" position="-3.500000,0.450000,0.04" color="blue" intensity="1" medium="leds" />
-    <light id="nest2_3" position="-3.818198,0.318198,0.04" color="blue" intensity="1" medium="leds" />
-    <light id="nest2_4" position="-3.950000,0.000000,0.04" color="blue" intensity="1" medium="leds" />
-    <light id="nest2_5" position="-3.818198,-0.318198,0.04" color="blue" intensity="1" medium="leds" />
-    <light id="nest2_6" position="-3.500000,-0.450000,0.04" color="blue" intensity="1" medium="leds" />
-    <light id="nest2_7" position="-3.181802,-0.318198,0.04" color="blue" intensity="1" medium="leds" />
+    <light id="nest2_0" position="-3.050000,0.000000,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_1" position="-3.181802,0.318198,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_2" position="-3.500000,0.450000,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_3" position="-3.818198,0.318198,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_4" position="-3.950000,0.000000,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_5" position="-3.818198,-0.318198,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_6" position="-3.500000,-0.450000,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_7" position="-3.181802,-0.318198,0.04" color="red" intensity="1" medium="leds" />
     <foot-bot id="bee0" rab_range="4.0" rab_data_size="192">
       <body position="3.5,0,0" orientation="0,0,0" />
       <controller config="bee" />
