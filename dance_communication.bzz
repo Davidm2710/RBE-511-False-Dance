@@ -36,7 +36,7 @@ function comm_receive_dance(topic, message, sender_id) {
 # comm_start(0, 0.0, 1.0). Fault settings apply only when this bee sends.
 function comm_start(is_faulty, noise_sd_rad, weak_gain) {
     comm_inbox = {}
-    comm_noise_sd_rad = 0.0
+    comm_noise_sd_rad = 0.3
     comm_weak_gain = 1.0
     if(is_faulty == 1) {
         comm_noise_sd_rad = noise_sd_rad

@@ -25,7 +25,7 @@ function init() {
 	
 	# state = check_surrounding
     listening_timer = 0
-    comm_start(0, 0.0, 1.0)
+    comm_start(1, 0.0, 1.0)
     decision = {}
     home_x = pose.position.x
     home_y = pose.position.y
@@ -255,6 +255,21 @@ function finish_trip() {
 
     drive_to(COMM_HIVE.x + final_site.x,
              COMM_HIVE.y + final_site.y)
+}
+function report_final(here) {
+
+    var choice = 0
+    var location = 0
+
+    if(final_site != nil) {
+        choice = final_site.label
+    }
+
+    if(here != nil) {
+        location = here.label
+    }
+
+    log("FINAL,", id, ",", choice, ",", location)
 }
 function reset() { init() }
 function destroy() {}
