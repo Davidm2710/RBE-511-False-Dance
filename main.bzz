@@ -13,6 +13,10 @@ TOLERANCE = 10
 LISTENING_LIMIT = 100    # 10 seconds
 DANCE_INTERVAL = 10      # dance once per second
 ARRIVAL_RADIUS = 0.15
+ticks = 0
+final_site = nil
+EXPLORE_TICKS = 3700
+END_TICKS = 4900
 
 
 function init() {
@@ -71,6 +75,7 @@ function listen_at_home() {
 
     log("choose,", id, ",", choice.sender_id, ",", choice.label, ",", size(dances))
     # The advertised bearing and range are relative to the hive center.
+    target_label = choice.label
     target_x = COMM_HIVE.x + choice.range * math.cos(choice.bearing)
     target_y = COMM_HIVE.y + choice.range * math.sin(choice.bearing)
     site = nil
@@ -158,6 +163,38 @@ function run_experiment(){
 
 }
 function step() {
+    ticks = ticks + 1
+    var here = comm_read_nest()
+
+    # Lock in the robot's current destination
+    if(ticks == EXPLORE_TICKS + 1) {
+
+        final_site = site
+
+        if(state == LEAVING) {
+            final_site = {
+                .label = target_label,
+                .x = target_x - COMM_HIVE.x,
+                .y = target_y - COMM_HIVE.y
+            }
+        }
+    }
+
+    # End simulation
+    if(ticks >= END_TICKS) {
+        set_wheels(0.0, 0.0)
+
+        if(ticks == END_TICKS) {
+            report_final(here)
+        }
+        return
+    }
+
+    # Travel to final destination
+    if(ticks > EXPLORE_TICKS) {
+        finish_trip()
+        return
+    }
     if(state == HOME) {
         listen_at_home()
     } else if(state == LEAVING) {
@@ -195,33 +232,29 @@ function step() {
 function turn_to(tar_angle){
     
     
-    var error = tar_angle - pose.orientation.yaw
+    while (pose.orientation.yaw != tar_angle){
+        set_wheels(-5.0, 5.0)
 
-    # Wrap error between -pi and pi
-    error = math.atan(math.sin(error), math.cos(error))
-
-    # Within approximately 5 degrees
-    if(math.abs(error) < 0.08) {
-        return 1
     }
+    set_wheels(0.0, 0.0)
 
-    # Proportional turning with a maximum wheel speed
-    var turn = math.max(-5.0, math.min(5.0, 15.0 * error))
-
-    set_wheels(-turn, turn)
-
-    return 0
 }
 
 function drive_to(x, y){
     cur_x = pose.position.x 
     cur_y = pose.position.y 
-    var target_angle = math.atan(y - cur_y, x - cur_x)
-
-    if(turn_to(target_angle) == 1) {
+    turn_to(math.atan2((y - cur_y), (x - cur_x)))
         set_wheels(10.0, 10.0)
     }
-}
+function finish_trip() {
 
+    if(final_site == nil) {
+        set_wheels(0.0, 0.0)
+        return
+    }
+    else{
+        drive_to(final_site)
+    }
+}
 function reset() { init() }
 function destroy() {}
