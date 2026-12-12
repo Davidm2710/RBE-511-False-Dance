@@ -19,11 +19,9 @@ EXPLORE_TICKS = 3700
 END_TICKS = 4900
 ANGLE_THRESHOLD = math.pi/2
 LENGTH_THRESHOLD = 0
-ENABLE_FAULTS = 0
-FAULT_ID_A = 2
-FAULT_ID_B = 5
-FAULT_NOISE_RAD = 0.30
-FAULT_RED_GAIN = 1.0
+ENABLE_FAULTS = 1
+FAULT_NOISE_RAD = 0.3
+FAULT_RED_GAIN = 0.8
 
 
 function init() {
@@ -33,8 +31,7 @@ function init() {
     listening_timer = 0
     var faulty = 0
 
-    if(ENABLE_FAULTS == 1 and
-    (id == FAULT_ID_A or id == FAULT_ID_B)) {
+    if(ENABLE_FAULTS == 1 and id >= 2 and id <= 7) {
         faulty = 1
     }
 

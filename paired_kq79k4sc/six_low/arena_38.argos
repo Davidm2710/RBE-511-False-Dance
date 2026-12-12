@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<argos-configuration>
+  <framework>
+    <system threads="0" />
+    <experiment length="490" ticks_per_second="10" random_seed="38" />
+  </framework>
+  <controllers>
+    <buzz_controller_footbot id="bee">
+      <actuators>
+        <differential_steering implementation="default" />
+        <range_and_bearing implementation="default" />
+      </actuators>
+
+      <sensors>
+        <positioning implementation="default" />
+        <footbot_proximity implementation="default" />
+        <range_and_bearing implementation="medium" medium="rab" />
+      </sensors>
+
+      <params bytecode_file="main.bo" debug_file="main.bdb" />
+    </buzz_controller_footbot>
+  </controllers>
+  <arena size="14,14,3" center="0,0,1.5">
+    <light id="hive" position="0.000000,0.000000,0.04" color="yellow" intensity="1" medium="leds" />
+    <light id="nest1_0" position="3.950000,0.000000,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_1" position="3.818198,0.318198,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_2" position="3.500000,0.450000,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_3" position="3.181802,0.318198,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_4" position="3.050000,0.000000,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_5" position="3.181802,-0.318198,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_6" position="3.500000,-0.450000,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest1_7" position="3.818198,-0.318198,0.04" color="green" intensity="1" medium="leds" />
+    <light id="nest2_0" position="-3.050000,0.000000,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_1" position="-3.181802,0.318198,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_2" position="-3.500000,0.450000,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_3" position="-3.818198,0.318198,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_4" position="-3.950000,0.000000,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_5" position="-3.818198,-0.318198,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_6" position="-3.500000,-0.450000,0.04" color="red" intensity="1" medium="leds" />
+    <light id="nest2_7" position="-3.181802,-0.318198,0.04" color="red" intensity="1" medium="leds" />
+    <foot-bot id="bee0" rab_range="4.0" rab_data_size="192">
+      <body position="3.5,0,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee1" rab_range="4.0" rab_data_size="192">
+      <body position="-3.500000,0.000000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee2" rab_range="4.0" rab_data_size="192">
+      <body position="-0.280000,0.300000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee3" rab_range="4.0" rab_data_size="192">
+      <body position="0.280000,0.300000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee4" rab_range="4.0" rab_data_size="192">
+      <body position="-0.280000,-0.300000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee5" rab_range="4.0" rab_data_size="192">
+      <body position="0.280000,-0.300000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee6" rab_range="4.0" rab_data_size="192">
+      <body position="-0.560000,0.300000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee7" rab_range="4.0" rab_data_size="192">
+      <body position="0.000000,0.300000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee8" rab_range="4.0" rab_data_size="192">
+      <body position="0.560000,0.300000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee9" rab_range="4.0" rab_data_size="192">
+      <body position="-0.560000,-0.300000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee10" rab_range="4.0" rab_data_size="192">
+      <body position="0.000000,-0.300000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee11" rab_range="4.0" rab_data_size="192">
+      <body position="0.560000,-0.300000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <!-- Two outer rows of four. -->
+    <foot-bot id="bee12" rab_range="4.0" rab_data_size="192">
+      <body position="-0.420000,0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee13" rab_range="4.0" rab_data_size="192">
+      <body position="-0.140000,0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee14" rab_range="4.0" rab_data_size="192">
+      <body position="0.140000,0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee15" rab_range="4.0" rab_data_size="192">
+      <body position="0.420000,0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee16" rab_range="4.0" rab_data_size="192">
+      <body position="-0.420000,-0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee17" rab_range="4.0" rab_data_size="192">
+      <body position="-0.140000,-0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee18" rab_range="4.0" rab_data_size="192">
+      <body position="0.140000,-0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+    <foot-bot id="bee19" rab_range="4.0" rab_data_size="192">
+      <body position="0.420000,-0.600000,0" orientation="0,0,0" />
+      <controller config="bee" />
+    </foot-bot>
+  </arena>
+  <physics_engines>
+    <dynamics2d id="ground" iterations="10" />
+  </physics_engines>
+  <media>
+    <range_and_bearing id="rab" check_occlusions="false" />
+    <led id="leds" />
+  </media>
+  <visualization>
+    <qt-opengl autoplay="false" title="A False Dance (RBE 511)">
+      <camera>
+        <placements>
+          <placement index="0" position="0,-5.8,12" look_at="0,0,0" up="0,1,0.483333" lens_focal_length="22" />
+        </placements>
+      </camera>
+      <user_functions label="buzz_qt" />
+    </qt-opengl>
+  </visualization>
+</argos-configuration>

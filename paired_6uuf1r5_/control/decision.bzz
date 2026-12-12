@@ -1,0 +1,36 @@
+function select_nest_site(dances) {
+
+    var total_strength = 0
+    var i = 0
+
+    while(i < size(dances)) {
+        total_strength =
+            total_strength + dances[i].strength
+
+        i = i + 1
+    }
+
+    if(total_strength <= 0) {
+        return nil
+    }
+
+    var choice =
+        math.rng.uniform(0.0, total_strength)
+
+    var cumulative_strength = 0
+    i = 0
+
+    while(i < size(dances)) {
+
+        cumulative_strength =
+            cumulative_strength + dances[i].strength
+
+        if(choice < cumulative_strength) {
+            return dances[i]
+        }
+
+        i = i + 1
+    }
+
+    return dances[size(dances)-1]
+}

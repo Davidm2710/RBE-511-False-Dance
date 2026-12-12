@@ -1,0 +1,76 @@
+COMM_HIVE = { .x = 0.0, .y = 0.0 }
+COMM_NEST_RADIUS = 0.45
+COMM_NESTS = {}
+COMM_NESTS[1] = { .label = 1, .x =  3.5, .y = 0.0, .quality = 0.90 }
+COMM_NESTS[2] = { .label = 2, .x = -3.5, .y = 0.0, .quality = 0.45 }
+
+# Check the horizontal distance from this bee to each nest center. A reading
+# contains the site's ID, its distance from the hive, and its quality.
+function comm_read_nest() {
+    var bee_position = pose.position
+    var radius_squared = COMM_NEST_RADIUS * COMM_NEST_RADIUS
+    var i
+    for(i = 1, i <= size(COMM_NESTS), i = i + 1) {
+        var nest = COMM_NESTS[i]
+        var dx = bee_position.x - nest.x
+        var dy = bee_position.y - nest.y
+        if(dx * dx + dy * dy <= radius_squared) {
+            return {
+                .label = nest.label,
+                .x = nest.x - COMM_HIVE.x,
+                .y = nest.y - COMM_HIVE.y,
+                .quality = nest.quality
+            }
+        }
+    }
+    return nil
+}
+
+# Buzz calls this once per delivered "dance" message and supplies the sender ID.
+function comm_receive_dance(topic, message, sender_id) {
+    message.sender_id = sender_id
+    comm_inbox[size(comm_inbox)] = message
+}
+
+# Call once in init(), and again on a simulation reset. An honest bee uses
+# comm_start(0, 0.0, 1.0). Fault settings apply only when this bee sends.
+function comm_start(is_faulty, noise_sd_rad, weak_gain) {
+    comm_inbox = {}
+    comm_noise_sd_rad = 0.0
+    comm_weak_gain = 1.0
+    if(is_faulty == 1) {
+        comm_noise_sd_rad = noise_sd_rad
+        comm_weak_gain = weak_gain
+    }
+    neighbors.listen("dance", comm_receive_dance)
+}
+
+# Return the deliveries since the last call and start a fresh inbox.
+# Read entries at indices 0 through size(dances) - 1. An empty table means no new deliveries.
+function comm_take_dances() {
+    var dances = comm_inbox
+    comm_inbox = {}
+    return dances
+}
+
+# Pass a saved nest reading when the bee dances at the hive. A nil reading is skipped.
+function comm_send_dance(site) {
+    if(site == nil) { return }
+    var bearing = math.atan(site.y, site.x)
+    var distance = math.sqrt(site.x * site.x + site.y * site.y)
+    var strength = site.quality
+
+    if(comm_noise_sd_rad > 0.0) {
+        bearing = bearing + math.rng.gaussian(comm_noise_sd_rad)
+    }
+    if(site.label == 2) {
+        strength = strength * comm_weak_gain
+    }
+
+    neighbors.broadcast("dance", {
+        .label = site.label,
+        .bearing = bearing,
+        .range = distance,
+        .strength = strength
+    })
+}

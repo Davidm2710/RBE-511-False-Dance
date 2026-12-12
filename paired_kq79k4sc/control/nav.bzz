@@ -1,0 +1,19 @@
+include "vec2.bzz"
+
+function nav(){
+    # Calculate the distance
+    # Once at the hive:
+    home_x = pose.position.x 
+    home_y = pose.position.y 
+
+    # Once at the site
+    # Calculate euclidean distance
+    cur_x = pose.position.x 
+    cur_y = pose.position.y 
+
+    distance = math.sqrt(math.pow((cur_x - home_x), 2) + math.pow((cur_y - home_y), 2))
+
+    # Calculate the heading
+    # Either use the yaw or we can use atan2
+    heading = (math.atan2((cur_y - home_y), (cur_x - home_x)))
+}

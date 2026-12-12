@@ -2,7 +2,7 @@
 <argos-configuration>
   <framework>
     <system threads="0" />
-    <experiment length="490" ticks_per_second="10" random_seed="17" />
+    <experiment length="490" ticks_per_second="10" random_seed="2" />
   </framework>
   <controllers>
     <buzz_controller_footbot id="bee">
@@ -131,10 +131,30 @@
     <qt-opengl autoplay="false" title="A False Dance (RBE 511)">
       <camera>
         <placements>
-          <placement index="0" position="0,-5.8,12" look_at="0,0,0" up="0,1,0.483333" lens_focal_length="22" />
+          <!-- Original angled view -->
+          <placement index="0"
+            position="0,-5.8,12"
+            look_at="0,0,0"
+            up="0,1,0.483333"
+            lens_focal_length="22" />
+
+          <!-- Straight-down overhead view -->
+          <placement index="1"
+            position="0,0,14"
+            look_at="0,0,0"
+            up="0,1,0"
+            lens_focal_length="22" />
         </placements>
       </camera>
-      <user_functions label="buzz_qt" />
+
+      <user_functions
+        library="./bee_visualization/build/libbee_visualization.so"
+        label="bee_visualization"
+        image="./bee_visualization/bee.png"
+        size="0.30"
+        height="0.27"
+        rotation="0"
+      />
     </qt-opengl>
   </visualization>
 </argos-configuration>
